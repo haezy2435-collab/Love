@@ -1,0 +1,1001 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>To my Sunshine, Happy Eighteen.</title>
+
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <!-- Google Fonts: Playfair Display across all weights and italics -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&display=swap" rel="stylesheet">
+
+    <!-- Tailwind Custom Configuration -->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        serif: ['"Playfair Display"', 'Georgia', 'serif'],
+                        sans: ['"Playfair Display"', 'Georgia', 'serif'],
+                    },
+                    colors: {
+                        cream: '#fdf6ec',
+                        blush: '#f5e1d0',
+                        crimson: '#8c1c31',
+                        espresso: '#2b0810',
+                        warmgold: '#e6c5a3',
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        /* =========================================================
+           1. BACKGROUND: Rich deep crimson (#8c1c31)
+           ========================================================= */
+        body {
+            background-color: #8c1c31;
+            background-image:
+                radial-gradient(circle at 50% 0%, rgba(168, 46, 68, 0.35) 0%, transparent 55%),
+                radial-gradient(circle at 10% 80%, rgba(74, 11, 24, 0.45) 0%, transparent 55%),
+                radial-gradient(circle at 90% 90%, rgba(74, 11, 24, 0.4) 0%, transparent 55%);
+            background-attachment: fixed;
+            color: #fdf6ec;
+            font-family: 'Playfair Display', Georgia, serif;
+            overflow-x: hidden;
+            min-height: 100vh;
+        }
+
+        /* Subtle dark vignette for extra luxury depth */
+        .bg-vignette {
+            position: fixed;
+            inset: 0;
+            pointer-events: none;
+            background: radial-gradient(circle at center, transparent 45%, rgba(43, 8, 16, 0.38) 100%);
+            z-index: 0;
+        }
+
+        /* Ambient floating sparkles canvas */
+        #ambient-canvas {
+            position: fixed;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 1;
+        }
+
+        /* Confetti overlay canvas */
+        #confetti-canvas {
+            position: fixed;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 60;
+        }
+
+        /* Glassmorphic Card Style */
+        .glass-card {
+            background: rgba(43, 8, 16, 0.32);
+            backdrop-filter: blur(14px);
+            -webkit-backdrop-filter: blur(14px);
+            border: 1px solid rgba(253, 246, 236, 0.18);
+            box-shadow: 0 18px 40px -15px rgba(24, 4, 8, 0.55);
+        }
+
+        .glass-card-hover {
+            transition: transform 0.4s cubic-bezier(0.22, 1, 0.36, 1),
+                        background 0.35s ease,
+                        border-color 0.35s ease,
+                        box-shadow 0.4s ease;
+        }
+
+        .glass-card-hover:hover {
+            transform: translateY(-6px);
+            background: rgba(43, 8, 16, 0.46);
+            border-color: rgba(253, 246, 236, 0.36);
+            box-shadow: 0 24px 48px -14px rgba(20, 3, 6, 0.65);
+        }
+
+        /* Tabular numbers for steady timer digits */
+        .tabular-nums {
+            font-variant-numeric: tabular-nums;
+        }
+
+        /* =========================================================
+           VINTAGE SPLIT-FLAP FLIP CLOCK STYLES
+           ========================================================= */
+        .flip-unit {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        .flip-label {
+            font-family: 'Playfair Display', Georgia, serif;
+            font-size: clamp(0.7rem, 1.8vw, 0.95rem);
+            font-weight: 500;
+            letter-spacing: 0.28em;
+            text-transform: uppercase;
+            color: #f5e1d0;
+            margin-bottom: 0.75rem;
+        }
+
+        .flip-card {
+            position: relative;
+            background: linear-gradient(180deg, #2d0911 0%, #23060c 49.5%, #170307 50.5%, #22060b 100%);
+            border: 1px solid rgba(253, 246, 236, 0.18);
+            border-radius: 1rem;
+            box-shadow:
+                0 18px 36px rgba(18, 2, 5, 0.6),
+                inset 0 1px 0 rgba(253, 246, 236, 0.15),
+                inset 0 -2px 6px rgba(0, 0, 0, 0.45);
+            min-width: clamp(5.2rem, 18vw, 11.2rem);
+            height: clamp(5.6rem, 18vw, 11.2rem);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 0 0.65rem;
+            overflow: hidden;
+            perspective: 600px;
+        }
+
+        /* Horizontal split-flap hinge line */
+        .flip-card::before {
+            content: '';
+            position: absolute;
+            left: 0;
+            right: 0;
+            top: 50%;
+            height: 2px;
+            background: rgba(0, 0, 0, 0.68);
+            box-shadow: 0 1px 0 rgba(253, 246, 236, 0.08);
+            z-index: 3;
+            pointer-events: none;
+        }
+
+        /* Subtle side hinge notches */
+        .flip-card::after {
+            content: '';
+            position: absolute;
+            left: 0;
+            right: 0;
+            top: calc(50% - 4px);
+            height: 8px;
+            border-left: 3px solid rgba(253, 246, 236, 0.14);
+            border-right: 3px solid rgba(253, 246, 236, 0.14);
+            z-index: 4;
+            pointer-events: none;
+        }
+
+        .flip-digit {
+            position: relative;
+            z-index: 2;
+            font-family: 'Playfair Display', Georgia, serif;
+            font-weight: 600;
+            font-size: clamp(2.4rem, 7.2vw, 5.8rem);
+            line-height: 1;
+            color: #fdf6ec;
+            letter-spacing: 0.02em;
+            text-shadow: 0 4px 14px rgba(0, 0, 0, 0.5);
+            font-variant-numeric: tabular-nums;
+            display: inline-block;
+            transform-origin: center center;
+        }
+
+        @keyframes flapPulse {
+            0% {
+                transform: rotateX(0deg);
+                opacity: 1;
+            }
+            45% {
+                transform: rotateX(-75deg);
+                opacity: 0.35;
+            }
+            55% {
+                transform: rotateX(75deg);
+                opacity: 0.35;
+            }
+            100% {
+                transform: rotateX(0deg);
+                opacity: 1;
+            }
+        }
+
+        .flip-animate {
+            animation: flapPulse 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+
+        /* Wax Seal subtle glow */
+        .wax-seal {
+            background: radial-gradient(circle at 35% 35%, #b56565 0%, #823d3d 65%, #5c2727 100%);
+            box-shadow: 0 4px 12px rgba(32, 12, 12, 0.45), inset 0 1px 2px rgba(255, 220, 215, 0.35);
+            transition: transform 0.35s ease;
+        }
+
+        .group:hover .wax-seal {
+            transform: scale(1.08) rotate(-4deg);
+        }
+
+        /* Challenge option states */
+        .challenge-option {
+            transition: background-color 0.25s ease, border-color 0.25s ease, transform 0.2s ease, box-shadow 0.25s ease;
+        }
+
+        .challenge-option.correct {
+            background: rgba(34, 197, 94, 0.16);
+            border-color: rgba(134, 239, 172, 0.85);
+            box-shadow: 0 0 0 1px rgba(74, 222, 128, 0.45);
+            transform: translateY(-1px);
+        }
+
+        .challenge-option.correct .option-badge {
+            background: #22c55e;
+            color: #072613;
+            border-color: #86efac;
+            box-shadow: 0 0 18px rgba(74, 222, 128, 0.9), 0 0 30px rgba(34, 197, 94, 0.55);
+        }
+
+        .challenge-option.wrong {
+            background: rgba(239, 68, 68, 0.16);
+            border-color: rgba(252, 165, 165, 0.85);
+            box-shadow: 0 0 0 1px rgba(248, 113, 113, 0.45);
+            transform: translateY(-1px);
+        }
+
+        .challenge-option.wrong .option-badge {
+            background: #ef4444;
+            color: #fff5f5;
+            border-color: #fca5a5;
+            box-shadow: 0 0 18px rgba(248, 113, 113, 0.9), 0 0 30px rgba(239, 68, 68, 0.55);
+        }
+
+        /* Fade-in on scroll animation */
+        .reveal {
+            opacity: 0;
+            transform: translateY(24px);
+            transition: opacity 0.9s cubic-bezier(0.22, 1, 0.36, 1),
+                        transform 0.9s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+
+        .reveal.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Modal transitions */
+        .modal-backdrop {
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.35s ease;
+        }
+
+        .modal-backdrop.open {
+            opacity: 1;
+            pointer-events: auto;
+        }
+
+        .modal-panel {
+            transform: translateY(24px) scale(0.97);
+            transition: transform 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+
+        .modal-backdrop.open .modal-panel {
+            transform: translateY(0) scale(1);
+        }
+
+        /* Custom subtle scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: rgba(46, 30, 26, 0.25);
+        }
+        ::-webkit-scrollbar-thumb {
+            background: rgba(253, 245, 236, 0.3);
+            border-radius: 9999px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: rgba(253, 245, 236, 0.5);
+        }
+    </style>
+</head>
+<body class="antialiased selection:bg-cream/25 selection:text-cream">
+
+    <!-- Background Vignette, Ambient Warm Sparkles, & Confetti Canvas -->
+    <div class="bg-vignette"></div>
+    <canvas id="ambient-canvas" aria-hidden="true"></canvas>
+    <canvas id="confetti-canvas" aria-hidden="true"></canvas>
+
+    <!-- Main Content Wrapper -->
+    <main class="relative z-10 max-w-5xl mx-auto px-5 sm:px-8 pt-14 pb-20 sm:pt-20 sm:pb-28 space-y-24 sm:space-y-32">
+
+        <!-- =========================================================
+             SECTION 1: HEADER & HERO + LIVE FLIP-CLOCK TIMER
+             ========================================================= -->
+        <header class="text-center flex flex-col items-center justify-center min-h-[82vh] space-y-10 reveal visible">
+
+            <!-- Delicate Top Ornament -->
+            <div class="flex items-center gap-4 text-blush/80 text-xs tracking-[0.35em] uppercase font-normal">
+                <span class="h-px w-10 sm:w-16 bg-cream/35"></span>
+                <span>Celebrating You</span>
+                <span class="h-px w-10 sm:w-16 bg-cream/35"></span>
+            </div>
+
+            <!-- Main Heading -->
+            <h1 class="font-serif text-4xl sm:text-6xl md:text-7xl font-semibold tracking-wide leading-[1.15] text-cream drop-shadow-[0_6px_24px_rgba(24,4,8,0.45)]">
+                To my Sunshine,<br class="sm:hidden"> Happy Eighteen.
+            </h1>
+
+            <!-- Centered Flip Clock Section -->
+            <div class="w-full flex flex-col items-center justify-center pt-2">
+                <p class="font-serif text-base sm:text-xl tracking-[0.18em] text-blush mb-8 font-normal">
+                    Our days together:
+                </p>
+
+                <!-- Centered 4-Column Flip Clock: DAYS | HOURS | MINUTES | SECONDS -->
+                <div class="grid grid-cols-2 sm:flex sm:flex-nowrap items-center justify-center gap-4 sm:gap-5 md:gap-7 mx-auto">
+                    <!-- DAYS -->
+                    <div class="flip-unit">
+                        <span class="flip-label">Days</span>
+                        <div class="flip-card">
+                            <span id="timer-days" class="flip-digit">00</span>
+                        </div>
+                    </div>
+
+                    <!-- HOURS -->
+                    <div class="flip-unit">
+                        <span class="flip-label">Hours</span>
+                        <div class="flip-card">
+                            <span id="timer-hours" class="flip-digit">00</span>
+                        </div>
+                    </div>
+
+                    <!-- MINUTES -->
+                    <div class="flip-unit">
+                        <span class="flip-label">Minutes</span>
+                        <div class="flip-card">
+                            <span id="timer-minutes" class="flip-digit">00</span>
+                        </div>
+                    </div>
+
+                    <!-- SECONDS -->
+                    <div class="flip-unit">
+                        <span class="flip-label">Seconds</span>
+                        <div class="flip-card">
+                            <span id="timer-seconds" class="flip-digit">00</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Thin / Light Italic Tagline placed right below the clock -->
+            <p class="font-serif italic font-light text-2xl sm:text-3xl md:text-4xl tracking-[0.22em] text-blush/90 pt-4 pb-2">
+                till the end of time.
+            </p>
+        </header>
+
+        <!-- =========================================================
+             DEDICATION NOTE (Between Clock & Letters)
+             ========================================================= -->
+        <section aria-label="Birthday Dedication" class="max-w-2xl mx-auto text-center reveal">
+            <div class="glass-card rounded-3xl px-7 py-9 sm:px-12 sm:py-11 space-y-5">
+                <p class="font-serif font-normal text-lg sm:text-2xl leading-relaxed tracking-wide text-cream/95">
+                    To My little babygirl,who’s not so little anymore,the funniest,warmest and most gorgeous soul in the world
+                </p>
+                <p class="font-serif font-medium text-xl sm:text-2xl tracking-wide text-blush">
+                    Happy happy happiest birthday my love.
+                </p>
+                <p class="font-serif italic font-light text-lg sm:text-xl tracking-[0.12em] text-cream/85 pt-1">
+                    -Your boyfie.
+                </p>
+            </div>
+        </section>
+
+        <!-- =========================================================
+             SECTION 2: THREE LETTERS (INTERACTIVE ENVELOPES)
+             ========================================================= -->
+        <section id="letters" class="space-y-10 reveal">
+            <div class="text-center space-y-3">
+                <h2 class="font-serif text-3xl sm:text-5xl font-medium tracking-wide text-cream">
+                    im yapping today
+                </h2>
+                <div class="w-16 h-px bg-cream/35 mx-auto mt-4"></div>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-6 sm:gap-7">
+                <!-- Letter I: My Normal -->
+                <button
+                    type="button"
+                    data-letter="1"
+                    class="open-letter-btn group glass-card glass-card-hover rounded-3xl p-8 text-center flex flex-col items-center justify-between min-h-[260px] cursor-pointer focus:outline-none focus:ring-2 focus:ring-cream/40"
+                >
+                    <div class="w-14 h-14 rounded-full wax-seal flex items-center justify-center mb-5">
+                        <svg class="w-6 h-6 text-cream/90" fill="currentColor" viewBox="0 0 24 24">
+                            <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/>
+                        </svg>
+                    </div>
+                    <div class="space-y-2">
+                        <h3 class="font-serif text-2xl sm:text-3xl text-cream tracking-wide">My Normal</h3>
+                    </div>
+                    <span class="mt-6 inline-flex items-center gap-2 text-[11px] uppercase tracking-[0.22em] text-cream/80 group-hover:text-cream transition-colors">
+                        <span>Open Letter</span>
+                        <span class="transition-transform duration-300 group-hover:translate-x-1">&rarr;</span>
+                    </span>
+                </button>
+
+                <!-- Letter II: Her Orbit -->
+                <button
+                    type="button"
+                    data-letter="2"
+                    class="open-letter-btn group glass-card glass-card-hover rounded-3xl p-8 text-center flex flex-col items-center justify-between min-h-[260px] cursor-pointer focus:outline-none focus:ring-2 focus:ring-cream/40"
+                >
+                    <div class="w-14 h-14 rounded-full wax-seal flex items-center justify-center mb-5">
+                        <svg class="w-6 h-6 text-cream/90" fill="currentColor" viewBox="0 0 24 24">
+                            <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/>
+                        </svg>
+                    </div>
+                    <div class="space-y-2">
+                        <h3 class="font-serif text-2xl sm:text-3xl text-cream tracking-wide">Her Orbit</h3>
+                    </div>
+                    <span class="mt-6 inline-flex items-center gap-2 text-[11px] uppercase tracking-[0.22em] text-cream/80 group-hover:text-cream transition-colors">
+                        <span>Open Letter</span>
+                        <span class="transition-transform duration-300 group-hover:translate-x-1">&rarr;</span>
+                    </span>
+                </button>
+
+                <!-- Letter III: Mine -->
+                <button
+                    type="button"
+                    data-letter="3"
+                    class="open-letter-btn group glass-card glass-card-hover rounded-3xl p-8 text-center flex flex-col items-center justify-between min-h-[260px] cursor-pointer focus:outline-none focus:ring-2 focus:ring-cream/40"
+                >
+                    <div class="w-14 h-14 rounded-full wax-seal flex items-center justify-center mb-5">
+                        <svg class="w-6 h-6 text-cream/90" fill="currentColor" viewBox="0 0 24 24">
+                            <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/>
+                        </svg>
+                    </div>
+                    <div class="space-y-2">
+                        <h3 class="font-serif text-2xl sm:text-3xl text-cream tracking-wide">Mine</h3>
+                    </div>
+                    <span class="mt-6 inline-flex items-center gap-2 text-[11px] uppercase tracking-[0.22em] text-cream/80 group-hover:text-cream transition-colors">
+                        <span>Open Letter</span>
+                        <span class="transition-transform duration-300 group-hover:translate-x-1">&rarr;</span>
+                    </span>
+                </button>
+            </div>
+        </section>
+
+        <!-- =========================================================
+             SECTION 3: SPOTIFY PLAYLIST EMBED
+             ========================================================= -->
+        <section id="playlist" class="space-y-10 reveal">
+            <div class="text-center space-y-3">
+                <p class="text-[11px] uppercase tracking-[0.3em] text-cream/65 font-light">Press play</p>
+                <h2 class="font-serif text-3xl sm:text-5xl font-medium tracking-wide text-cream">
+                    Call it cliche,but this barely explains what i feel for you.
+                </h2>
+                <div class="w-16 h-px bg-cream/35 mx-auto mt-4"></div>
+            </div>
+
+            <div class="max-w-3xl mx-auto glass-card rounded-3xl p-4 sm:p-6">
+                <iframe
+                    style="border-radius:16px"
+                    src="https://open.spotify.com/embed/playlist/2fEOTTYDseQOXjs4i1rG1U?utm_source=generator"
+                    width="100%"
+                    height="352"
+                    frameBorder="0"
+                    allowfullscreen=""
+                    allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture"
+                    loading="lazy"
+                    title="Call it cliche,but this barely explains what i feel for you."
+                ></iframe>
+            </div>
+        </section>
+
+        <!-- =========================================================
+             SECTION 4: CHALLENGE + UNLOCKED 4TH QUESTION + PHOTO REVEAL
+             ========================================================= -->
+        <section id="challenge" class="space-y-10 reveal">
+            <div class="text-center space-y-3">
+                <h2 class="font-serif text-3xl sm:text-5xl font-medium tracking-wide text-cream leading-tight">
+                    what's a summer without challenge?
+                </h2>
+                <p class="font-serif italic text-lg sm:text-2xl text-blush tracking-wide">
+                    Pick the right answers for some flowers
+                </p>
+                <div class="w-16 h-px bg-cream/35 mx-auto mt-4"></div>
+            </div>
+
+            <!-- Multiple-choice cards -->
+            <div id="challenge-container" class="max-w-3xl mx-auto space-y-6 sm:space-y-7"></div>
+
+            <!-- Unlocked 4th Question (integer input) -->
+            <div id="bonus-question-card" class="hidden max-w-3xl mx-auto glass-card rounded-3xl p-7 sm:p-9 space-y-6 border border-warmgold/40">
+                <div class="space-y-2">
+                    <span class="text-[11px] uppercase tracking-[0.28em] text-warmgold font-normal">
+                        Question 04 &bull; Unlocked
+                    </span>
+                    <h3 class="font-serif text-2xl sm:text-3xl text-cream leading-snug">
+                        Final one,i'll help you out a bit-It's a REALLY good score out of 30.
+                    </h3>
+                </div>
+
+                <form id="bonus-form" class="flex flex-col sm:flex-row gap-3.5 sm:items-center">
+                    <input
+                        id="bonus-answer-input"
+                        type="number"
+                        step="1"
+                        inputmode="numeric"
+                        placeholder="Enter integer answer..."
+                        class="flex-1 rounded-2xl border border-cream/25 bg-espresso/40 px-5 py-3.5 font-serif text-lg text-cream placeholder:text-cream/45 focus:outline-none focus:border-warmgold focus:ring-2 focus:ring-warmgold/40"
+                        required
+                    >
+                    <button
+                        type="submit"
+                        class="rounded-2xl bg-warmgold text-espresso font-serif font-semibold px-7 py-3.5 text-base tracking-wide hover:bg-cream transition-colors cursor-pointer shrink-0"
+                    >
+                        Check Answer
+                    </button>
+                </form>
+
+                <p id="bonus-feedback" class="font-serif italic text-base sm:text-lg min-h-[1.5rem] text-blush"></p>
+
+                <!-- Photo Reveal Frame (appears when answer is 32) -->
+                <div id="photo-reveal" class="hidden pt-2 space-y-4">
+                    <div class="rounded-2xl overflow-hidden border border-warmgold/45 bg-espresso/40 p-3 sm:p-4 text-center space-y-4">
+                        <p class="font-serif text-2xl sm:text-3xl text-cream">that's my baby!</p>
+                        <img
+                            id="final-photo"
+                            src="./flowers.JPG"
+                            alt="Flower bouquet made of faces"
+                            class="w-full max-h-[520px] object-contain rounded-xl mx-auto shadow-2xl bg-espresso/30"
+                        >
+                        <p id="final-photo-fallback" class="hidden font-light text-sm sm:text-base text-blush/90">
+                            Place <code class="text-warmgold">flowers.JPG</code> in the same folder as this HTML file (or set <code class="text-warmgold">FINAL_PHOTO_URL</code> in the script) so the photo loads.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- =========================================================
+             CLOSING NOTE
+             ========================================================= -->
+        <section class="text-center reveal">
+            <p class="font-serif italic text-2xl sm:text-4xl text-blush tracking-wide">
+                Once again,Happy Birthday Wifey
+            </p>
+        </section>
+
+        <!-- =========================================================
+             FOOTER
+             ========================================================= -->
+        <footer class="pt-10 border-t border-cream/15 text-center space-y-2 reveal">
+            <p class="font-serif italic text-lg sm:text-xl text-cream/85">
+                till the end of time.
+            </p>
+            <p class="text-xs uppercase tracking-[0.26em] text-cream/60 font-light">
+                Made with love &bull; Since July 12, 2026
+            </p>
+        </footer>
+    </main>
+
+    <!-- =========================================================
+         LETTER MODAL / OVERLAY
+         ========================================================= -->
+    <div id="letter-modal" class="modal-backdrop fixed inset-0 z-50 flex items-center justify-center p-4 sm:p-6 bg-espresso/70 backdrop-blur-sm" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+        <div class="modal-panel relative w-full max-w-xl max-h-[85vh] overflow-y-auto glass-card rounded-3xl p-7 sm:p-10 text-cream border border-cream/25">
+            <button id="close-modal-btn" type="button" aria-label="Close letter" class="absolute top-5 right-5 w-9 h-9 rounded-full bg-cream/10 hover:bg-cream/25 flex items-center justify-center text-cream/80 hover:text-cream transition-colors cursor-pointer">
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/>
+                </svg>
+            </button>
+
+            <h3 id="modal-title" class="font-serif text-3xl sm:text-4xl text-cream mb-6">
+                Placeholder Title
+            </h3>
+            <div class="w-12 h-px bg-cream/30 mb-6"></div>
+            <div id="modal-body" class="font-serif font-normal text-lg sm:text-xl leading-relaxed tracking-wide text-cream/95 whitespace-pre-line">
+                Your letter will go here.
+            </div>
+            <p id="modal-signoff" class="mt-10 font-serif italic text-xl sm:text-2xl text-blush text-right tracking-wide">
+                — Always yours
+            </p>
+        </div>
+    </div>
+
+    <!-- =========================================================
+         JAVASCRIPT: Timer, Letters, Challenge Quiz, Confetti, Sparkles
+         ========================================================= -->
+    <script>
+        /* ---------------------------------------------------------
+           1. LIVE FLIP-CLOCK TIMER (Counting UP from July 12, 2026)
+           --------------------------------------------------------- */
+        const START_DATE = new Date('2026-07-12T00:00:00+05:30').getTime();
+
+        function setFlipValue(elId, newVal) {
+            const el = document.getElementById(elId);
+            if (!el) return;
+            if (el.textContent !== newVal) {
+                el.classList.remove('flip-animate');
+                void el.offsetWidth;
+                el.textContent = newVal;
+                el.classList.add('flip-animate');
+            }
+        }
+
+        function updateTimer() {
+            const now = Date.now();
+            const diff = Math.max(0, now - START_DATE);
+
+            const days = Math.floor(diff / 86400000);
+            const hours = Math.floor((diff % 86400000) / 3600000);
+            const minutes = Math.floor((diff % 3600000) / 60000);
+            const seconds = Math.floor((diff % 60000) / 1000);
+
+            setFlipValue('timer-days', String(days).padStart(2, '0'));
+            setFlipValue('timer-hours', String(hours).padStart(2, '0'));
+            setFlipValue('timer-minutes', String(minutes).padStart(2, '0'));
+            setFlipValue('timer-seconds', String(seconds).padStart(2, '0'));
+        }
+
+        updateTimer();
+        setInterval(updateTimer, 1000);
+
+        /* ---------------------------------------------------------
+           2. THREE LETTERS CONTENT
+           --------------------------------------------------------- */
+        const LETTERS = {
+            1: {
+                title: 'My Normal',
+                body: `My Yashi, who became my normal in just a few months.
+Talking to you day in day out and never getting bored of it, pareshaaning you when I can, laughing over our silly jokes, it’s the best part of my life.
+I know deep in my heart ki you will listen to anything I ever have to say, and it means so so much to me.
+around 12, I stopped telling most things in my life to my parents because they’d either look disinterested or wouldn’t like what I said, you’ve revived my love for speaking,
+my desire to talk about everything I’m passionate about and this time I know there’s someone who will listen, and god do you listen, i truly do not know how to thank you,
+I have so much mwah to give you.
+
+I love being able to support you, love to know what meaning I have to you, I love hearing about your day, your family, your frustration, I hope you’ll forever tell me how your day was over meals we share together, I hope you’ll forever be comfortable with me and love me enough to tell me everything.
+
+I cannot wait for the days I get to go about life next to you, see you in your element in much, much deeper fashion, I cannot wait to annoy my little girl forever.`,
+                signoff: '-your pagal.'
+            },
+            2: {
+                title: 'Her Orbit',
+                body: `My baby, my ambition.
+Ever since I’ve known you something I’ve held close to my heart is the type of person you are, you’re brave, you are willing to face everything head on even if you know it won’t be easy on you, you’ll get through it, you know all of it, and I understand that sometimes your heart swells up from all of it and you can’t help feel things exponentially even though you understand the logical path, and I want you to know that in moments as such, when you don’t need words, I am always here to offer you embrace, my arms will always be willing to hold you for as long you want and as tightly as you want, I promise you, im here to stay, no matter what happens, we got this.
+
+Your passion and outlook towards life, towards people, your excitement for living through so many things, oh my baby, you make me so so happy.
+One of these days we’ll dance together at 2 am in a European city and have really oui baguettes, I can promise you it’ll be fun, i can’t promise my dancing will be close.
+Keep dancing across life baby, i love those eyes.`,
+                signoff: '-your admirer.'
+            },
+            3: {
+                title: 'Mine',
+                body: `For the record, I do get jealous, I want everybody to know that you, yashasvi, is MY princess, my baby and mine alone to admire.
+but to be honest, i get it, there’s so much more about you I’ve come to love overtime than the day we first started talking, I am soo going to rub it in everybody’s faces that they failed to see the beauty that is my jaanu, afterall it is hidden behind a very seedha yet such a pretty face(a face that will so be squishing someday mind my words), I hope we overcome anything and everything that our path puts us through, and I hope we’re there for each other through all of it, I love you Yashi, i love everything about you, i love you being you, thank you for being my baby. I Love You.`,
+                signoff: '-your kalesh.'
+            }
+        };
+
+        const modal = document.getElementById('letter-modal');
+        const modalTitle = document.getElementById('modal-title');
+        const modalBody = document.getElementById('modal-body');
+        const modalSignoff = document.getElementById('modal-signoff');
+        const closeModalBtn = document.getElementById('close-modal-btn');
+
+        function openLetter(id) {
+            const letter = LETTERS[id];
+            if (!letter) return;
+            modalTitle.textContent = letter.title;
+            modalBody.textContent = letter.body;
+            modalSignoff.textContent = letter.signoff;
+            modal.classList.add('open');
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closeLetter() {
+            modal.classList.remove('open');
+            document.body.style.overflow = '';
+        }
+
+        document.querySelectorAll('.open-letter-btn').forEach(btn => {
+            btn.addEventListener('click', () => openLetter(btn.dataset.letter));
+        });
+
+        closeModalBtn.addEventListener('click', closeLetter);
+        modal.addEventListener('click', (e) => {
+            if (e.target === modal) closeLetter();
+        });
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape' && modal.classList.contains('open')) closeLetter();
+        });
+
+        /* ---------------------------------------------------------
+           3. CHALLENGE QUIZ + UNLOCKED 4TH QUESTION + CONFETTI
+           --------------------------------------------------------- */
+        const QUIZ_QUESTIONS = [
+            {
+                label: 'Question 01',
+                question: 'what is in east Africa?',
+                options: ['Somalia', 'penguins', 'france', 'south Africa'],
+                correctIndex: 0
+            },
+            {
+                label: 'Question 02',
+                question: 'what did I eat today?',
+                options: ['Air', 'MACARRONNI', 'Dosa', 'Aloo'],
+                correctIndex: 3
+            },
+            {
+                label: 'Question 03',
+                question: 'Who is the best couple ever?',
+                options: ['Irrelevant question', 'None of these', 'WE AREE', 'Joni and Alaistair'],
+                correctIndex: 2
+            }
+        ];
+
+        const BONUS_ANSWER = 32;
+        const FINAL_PHOTO_URL = './flowers.JPG';
+
+        const OPTION_LETTERS = ['A', 'B', 'C', 'D'];
+        const challengeContainer = document.getElementById('challenge-container');
+        const bonusCard = document.getElementById('bonus-question-card');
+        const bonusForm = document.getElementById('bonus-form');
+        const bonusInput = document.getElementById('bonus-answer-input');
+        const bonusFeedback = document.getElementById('bonus-feedback');
+        const photoReveal = document.getElementById('photo-reveal');
+        const finalPhoto = document.getElementById('final-photo');
+        const finalPhotoFallback = document.getElementById('final-photo-fallback');
+        const selectedAnswers = {};
+        let bonusUnlocked = false;
+
+        finalPhoto.addEventListener('error', () => {
+            finalPhoto.classList.add('hidden');
+            finalPhotoFallback.classList.remove('hidden');
+        });
+
+        function checkAllThreeCorrect() {
+            const allCorrect = QUIZ_QUESTIONS.every(
+                (q, idx) => selectedAnswers[idx] === q.correctIndex
+            );
+
+            if (allCorrect && !bonusUnlocked) {
+                bonusUnlocked = true;
+                bonusCard.classList.remove('hidden');
+                bonusCard.scrollIntoView({ behavior: 'smooth', block: 'center' });
+            }
+        }
+
+        function renderChallenge() {
+            if (!challengeContainer) return;
+            challengeContainer.innerHTML = QUIZ_QUESTIONS.map((item, qIdx) => {
+                const optionsHtml = item.options.map((optText, optIdx) => `
+                    <button
+                        type="button"
+                        data-question="${qIdx}"
+                        data-option="${optIdx}"
+                        class="challenge-option w-full p-4 rounded-2xl border border-cream/20 bg-espresso/25 hover:bg-espresso/45 hover:border-cream/35 text-left flex items-center gap-3.5 cursor-pointer focus:outline-none focus:ring-2 focus:ring-warmgold/50"
+                    >
+                        <span class="option-badge w-8 h-8 rounded-full border border-warmgold/50 flex items-center justify-center text-xs font-medium text-warmgold shrink-0 transition-all duration-200">
+                            ${OPTION_LETTERS[optIdx]}
+                        </span>
+                        <span class="font-serif text-base sm:text-lg text-cream/95 leading-snug">
+                            ${optText}
+                        </span>
+                    </button>
+                `).join('');
+
+                return `
+                    <div class="glass-card rounded-3xl p-7 sm:p-9 space-y-6">
+                        <div class="space-y-2">
+                            <span class="text-[11px] uppercase tracking-[0.28em] text-blush/80 font-normal">
+                                ${item.label}
+                            </span>
+                            <h3 class="font-serif text-2xl sm:text-3xl text-cream leading-snug">
+                                ${item.question}
+                            </h3>
+                        </div>
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5 sm:gap-4" data-q-group="${qIdx}">
+                            ${optionsHtml}
+                        </div>
+                    </div>
+                `;
+            }).join('');
+
+            challengeContainer.querySelectorAll('.challenge-option').forEach(btn => {
+                btn.addEventListener('click', () => {
+                    const qIdx = Number(btn.dataset.question);
+                    const optIdx = Number(btn.dataset.option);
+                    const isCorrect = optIdx === QUIZ_QUESTIONS[qIdx].correctIndex;
+
+                    selectedAnswers[qIdx] = optIdx;
+
+                    const group = challengeContainer.querySelector(`[data-q-group="${qIdx}"]`);
+                    group.querySelectorAll('.challenge-option').forEach(b => {
+                        b.classList.remove('correct', 'wrong');
+                    });
+                    btn.classList.add(isCorrect ? 'correct' : 'wrong');
+
+                    checkAllThreeCorrect();
+                });
+            });
+        }
+
+        renderChallenge();
+
+        /* ---------------------------------------------------------
+           4. CONFETTI BURST (Canvas)
+           --------------------------------------------------------- */
+        const confettiCanvas = document.getElementById('confetti-canvas');
+        const confettiCtx = confettiCanvas.getContext('2d');
+        let confettiPieces = [];
+        let confettiRaf = null;
+
+        function resizeConfettiCanvas() {
+            confettiCanvas.width = window.innerWidth;
+            confettiCanvas.height = window.innerHeight;
+        }
+
+        function launchConfetti() {
+            resizeConfettiCanvas();
+            const colors = ['#fdf6ec', '#e6c5a3', '#f5e1d0', '#ff6b8b', '#ffd166', '#86efac'];
+            confettiPieces = Array.from({ length: 150 }, () => ({
+                x: Math.random() * confettiCanvas.width,
+                y: -20 - Math.random() * confettiCanvas.height * 0.4,
+                w: Math.random() * 9 + 5,
+                h: Math.random() * 5 + 3,
+                vx: (Math.random() - 0.5) * 4,
+                vy: Math.random() * 4 + 2.5,
+                rotation: Math.random() * Math.PI * 2,
+                vr: (Math.random() - 0.5) * 0.22,
+                color: colors[Math.floor(Math.random() * colors.length)],
+                alpha: 1
+            }));
+
+            if (confettiRaf) cancelAnimationFrame(confettiRaf);
+
+            function drawConfetti() {
+                confettiCtx.clearRect(0, 0, confettiCanvas.width, confettiCanvas.height);
+                let alive = false;
+
+                confettiPieces.forEach(p => {
+                    p.x += p.vx;
+                    p.y += p.vy;
+                    p.vy += 0.05;
+                    p.rotation += p.vr;
+                    if (p.y > confettiCanvas.height * 0.82) {
+                        p.alpha -= 0.025;
+                    }
+
+                    if (p.alpha > 0 && p.y < confettiCanvas.height + 40) {
+                        alive = true;
+                        confettiCtx.save();
+                        confettiCtx.globalAlpha = Math.max(0, p.alpha);
+                        confettiCtx.translate(p.x, p.y);
+                        confettiCtx.rotate(p.rotation);
+                        confettiCtx.fillStyle = p.color;
+                        confettiCtx.fillRect(-p.w / 2, -p.h / 2, p.w, p.h);
+                        confettiCtx.restore();
+                    }
+                });
+
+                if (alive) {
+                    confettiRaf = requestAnimationFrame(drawConfetti);
+                } else {
+                    confettiCtx.clearRect(0, 0, confettiCanvas.width, confettiCanvas.height);
+                }
+            }
+
+            drawConfetti();
+        }
+
+        bonusForm.addEventListener('submit', (e) => {
+            e.preventDefault();
+            const parsed = Number(bonusInput.value.trim());
+
+            if (!Number.isInteger(parsed)) {
+                bonusFeedback.textContent = 'Please enter a whole integer.';
+                return;
+            }
+
+            if (parsed === BONUS_ANSWER) {
+                bonusFeedback.textContent = 'Spot on! Happy eighteen, my sunshine.';
+                launchConfetti();
+                photoReveal.classList.remove('hidden');
+
+                if (FINAL_PHOTO_URL.trim()) {
+                    finalPhoto.src = FINAL_PHOTO_URL.trim();
+                    finalPhoto.classList.remove('hidden');
+                    finalPhotoFallback.classList.add('hidden');
+                }
+            } else {
+                bonusFeedback.textContent = 'Not quite—try again!';
+            }
+        });
+
+        /* ---------------------------------------------------------
+           5. SCROLL REVEAL ANIMATION
+           --------------------------------------------------------- */
+        const revealObserver = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                }
+            });
+        }, { threshold: 0.12 });
+
+        document.querySelectorAll('.reveal').forEach(el => revealObserver.observe(el));
+
+        /* ---------------------------------------------------------
+           6. SUBTLE AMBIENT FLOATING WARM PARTICLES
+           --------------------------------------------------------- */
+        const canvas = document.getElementById('ambient-canvas');
+        const ctx = canvas.getContext('2d');
+        let particles = [];
+
+        function resizeCanvas() {
+            canvas.width = window.innerWidth;
+            canvas.height = window.innerHeight;
+        }
+
+        function initParticles() {
+            const count = Math.min(36, Math.floor(window.innerWidth / 38));
+            particles = Array.from({ length: count }, () => ({
+                x: Math.random() * canvas.width,
+                y: Math.random() * canvas.height,
+                r: Math.random() * 1.8 + 0.6,
+                vx: (Math.random() - 0.5) * 0.18,
+                vy: -Math.random() * 0.25 - 0.08,
+                alpha: Math.random() * 0.35 + 0.12,
+                pulse: Math.random() * Math.PI * 2
+            }));
+        }
+
+        function animateParticles() {
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+            particles.forEach(p => {
+                p.x += p.vx;
+                p.y += p.vy;
+                p.pulse += 0.015;
+
+                if (p.y < -10) {
+                    p.y = canvas.height + 10;
+                    p.x = Math.random() * canvas.width;
+                }
+                if (p.x < -10) p.x = canvas.width + 10;
+                if (p.x > canvas.width + 10) p.x = -10;
+
+                const currentAlpha = p.alpha * (0.65 + 0.35 * Math.sin(p.pulse));
+                ctx.beginPath();
+                ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+                ctx.fillStyle = `rgba(253, 245, 236, ${currentAlpha})`;
+                ctx.fill();
+            });
+
+            requestAnimationFrame(animateParticles);
+        }
+
+        window.addEventListener('resize', () => {
+            resizeCanvas();
+            resizeConfettiCanvas();
+            initParticles();
+        });
+
+        window.onload = function () {
+            resizeCanvas();
+            resizeConfettiCanvas();
+            initParticles();
+            animateParticles();
+        };
+    </script>
+</body>
+</html>
